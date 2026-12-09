@@ -1,0 +1,32 @@
+{
+  "id": "drama-h5-essential-ui-202612",
+  "title": "短剧 H5 必备样式与交互要点",
+  "status": "published",
+  "sourceProject": "尼日利亚短剧华为 / 海外短剧 EPG",
+  "notes": [
+    "可追加清单：后续凡短剧 C 端 H5 缺的样式/交互，统一记入本条「要点」，措辞用「短剧 H5 必备」，勿写成某渠道有无对比。",
+    "海外知识库对照：tech/epg-h5-web-parity-checklist"
+  ],
+  "sections": [
+    {
+      "heading": "背景",
+      "body": "海外短剧 C 端 H5 在桌面浏览器打开时，须保持手机帧观感：内容与 fixed 顶/底栏同一最大宽度居中，避免拉扁与错位。多端对齐时沉淀为必备清单，便于新建仓开工核对。"
+    },
+    {
+      "heading": "可行方案",
+      "body": "统一 CSS Token `--epg-shell-max: 480px`。内容根 `.app` 显式 `max-width` + 水平居中；所有相对视口的 `position: fixed` 顶栏/底栏用 `left/right: max(0px, calc(50% - var(--epg-shell-max)/2))` + `max-width: var(--epg-shell-max)`，禁止用 `.app { transform }` 包住 fixed。"
+    },
+    {
+      "heading": "关键步骤",
+      "body": "1. `:root` 定义 `--epg-shell-max: 480px`\n2. `.app`：`max-width: var(--epg-shell-max); margin-left/right: auto`（必备，不可省略）\n3. 底栏 Tabbar / Player / Shorts 页壳：fixed + 壳宽 left/right\n4. Search / Library 等固定顶栏：同样壳宽公式，勿 `left:0; right:0` 贴满视口\n5. 横滑宽度用 `min(100vw, var(--epg-shell-max))`，禁止裸 `100vw`\n6. （关联）overseas 搜索 Hot Movie 只走 `pageShortDrama`，勿用板块 ready 脏填"
+    },
+    {
+      "heading": "要点清单（持续追加）",
+      "body": "- **桌面限宽壳 480**：`.app` max-width + fixed 顶/底同壳居中（2026-12-09 复核）\n- **Hot Movie**：overseas 仅 `pageShortDrama` 取前 N 条\n- （后续缺口按同样格式追加一行）"
+    },
+    {
+      "heading": "坑与验证",
+      "body": "- 勿对 `.app` 加 transform/filter/perspective → fixed 底栏会相对文档滚飞\n- 仅靠 postcss `#app` 限宽、`.app` 不设 max-width → 内容区仍可能铺满宽屏\n- 顶栏 left/right=0 时宽屏会比内容壳更宽，须与底栏同一公式\n- 验收：桌面 >480 宽打开 Home/Search/Library/Shorts，内容与顶底栏左右缘对齐"
+    }
+  ]
+}

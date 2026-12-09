@@ -44,6 +44,48 @@
   ],
   "collections": [
     {
+      "id": "drama-h5-essential-ui-202612",
+      "title": "短剧 H5 必备样式与交互要点",
+      "subtitle": "480 限宽壳 · fixed 顶底同壳 · 持续追加",
+      "category": "drama",
+      "status": "published",
+      "featured": true,
+      "summary": "短剧 C 端 H5 必备：--epg-shell-max 480、.app 显式 max-width 居中、fixed 顶/底栏同壳公式；后续缺口按同口径追加，不写渠道对比。",
+      "tags": [
+        "短剧",
+        "H5",
+        "限宽",
+        "epg-shell-max",
+        "必备"
+      ],
+      "updated": "2026-12-09",
+      "viewer": "article",
+      "entry": "meta.json",
+      "section": "ui-kit",
+      "cover": "covers/kg-default.jpg"
+    },
+    {
+      "id": "wb-skill-followalong-review-202611",
+      "title": "WorkBuddy Skill 跟用闭环评审法",
+      "subtitle": "关卡制 · 空壳不算完成 · 批量改技能",
+      "category": "ops",
+      "status": "published",
+      "featured": true,
+      "summary": "从 dual-native 付费技能打磨沉淀：先通盘想清用户从零跟到终态的关卡，再改包；禁止点一条补一条。可用于批量评审与改进任意 Skill。",
+      "tags": [
+        "WorkBuddy",
+        "Skill",
+        "评审",
+        "跟用",
+        "wuch-ai"
+      ],
+      "updated": "2026-11-19",
+      "viewer": "article",
+      "entry": "meta.json",
+      "section": "breakthrough",
+      "cover": "covers/kg-default.jpg"
+    },
+    {
       "id": "safrica-funzone-ga",
       "title": "南非 FunZone GA4 埋点方案",
       "subtitle": "关键事件 · 事件属性 · 用户属性 · 可用漏斗",
